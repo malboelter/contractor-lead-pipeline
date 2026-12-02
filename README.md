@@ -23,6 +23,75 @@ The default text, colors and sample data use a made-up company called "Acme Pain
 
 More detail on each area is in [docs/FEATURES.md](docs/FEATURES.md), and the lead import commands are in [docs/IMPORT-OPERATIONS.md](docs/IMPORT-OPERATIONS.md).
 
+## Screenshots
+
+These were taken from a local run of the dashboard, loaded with the invented data in `schema/demo-seed.sql`. Every person, address, phone number, email and link is fake. The Website Traffic screenshot uses sample visitor numbers, not a live Cloudflare account.
+
+![Today dashboard](docs/images/today-desktop.webp)
+
+The Today screen on a weekday, with a crew on site, estimates waiting, and outreach counts.
+
+![Today on a phone](docs/images/today-mobile.webp)
+
+The same Today screen at a 390 by 844 phone size.
+
+![Pipeline board](docs/images/pipeline-desktop.webp)
+
+The client pipeline board, from potential clients through past work.
+
+![Leads, New tab](docs/images/leads-new-desktop.webp)
+
+The Leads review list on the New tab, with Nextdoor and Craigslist posts. The dashboard does not message anyone.
+
+![One lead](docs/images/lead-detail-desktop.webp)
+
+A single lead card, including the excerpt, match reason and a private note.
+
+![Leads on a phone](docs/images/leads-new-mobile.webp)
+
+The Leads list at a phone size.
+
+![Builders](docs/images/builders-desktop.webp)
+
+The private builder prospect list, with status, follow-up dates and contact details.
+
+![Builder email preview](docs/images/builders-email-preview.webp)
+
+The builder intro email preview. Nothing is sent until you copy it into Gmail yourself.
+
+![Gmail review](docs/images/gmail-desktop.webp)
+
+The Gmail review tab, with new addresses to accept or pass. The app does not send mail from here.
+
+![Schedule](docs/images/schedule-desktop.webp)
+
+The job and appointment calendar. The subscribe link in this screenshot is a placeholder.
+
+![Time clock](docs/images/timeclock-desktop.webp)
+
+Employee hours for the week, including a person still clocked in.
+
+![Estimates list](docs/images/estimates-list-desktop.webp)
+
+The estimates list, with draft, sent, accepted and completed work.
+
+![Estimate editor](docs/images/estimate-desktop.webp)
+
+The estimate editor, with line items, totals and where the job came from.
+
+![Customer estimate](docs/images/estimate-public-desktop.webp)
+
+The public estimate a customer sees, using the placeholder Acme Painting logo.
+
+![Invoice](docs/images/invoice-desktop.webp)
+
+An issued invoice for a completed cabinet job, with Acme Painting as the business.
+
+![Website Traffic](docs/images/traffic-desktop.webp)
+
+The Website Traffic tab for example.com, with sample visits and page views for the last 7 days.
+
+
 ## Requirements
 
 - A Cloudflare account (the free plan works for D1 and Workers; Workers AI is optional but the AI helpers need it)
@@ -65,7 +134,13 @@ More detail on each area is in [docs/FEATURES.md](docs/FEATURES.md), and the lea
    npm run db:seed:remote   # optional sample price list and email templates
    ```
 
-   Use the `:local` variants of these scripts to work against a local D1 file with `npm run dev`.
+   Use the `:local` variants of these scripts to work against a local D1 file with `npm run dev`. To load the invented Acme Painting demo clients, leads, builders and invoices used in the screenshots above:
+
+   ```bash
+   npx -y wrangler@3.114.17 d1 execute lead-pipeline-db --local --file=./schema/demo-seed.sql
+   ```
+
+   Do not run `demo-seed.sql` against a database that already has real customers.
 
 6. **Set secrets** (only the ones you use). See `.dev.vars.example` for the full list.
 
@@ -126,7 +201,7 @@ Other things you will probably want to adjust:
 ```
 src/        Worker modules (router in index.js, one file per feature)
 public/     Static dashboard UI, public estimate page, shared browser and Worker code
-schema/     schema.sql, seed.sql, migrations/ (apply in order), rollback/
+schema/     schema.sql, seed.sql, demo-seed.sql (invented Acme data), migrations/ (apply in order), rollback/
 scripts/    Importers that turn JSON files into SQL, plus example JSON files
 tests/      node:test suites using an in-memory SQLite database
 docs/       Feature notes and import operations
