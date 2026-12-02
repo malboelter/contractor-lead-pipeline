@@ -1,0 +1,18 @@
+# Copy to .dev.vars for `wrangler dev`. For production use `wrangler secret put NAME`.
+# Never commit real values. Every value below is a placeholder.
+
+# Google sign-in (only needed when AUTH_ENABLED="true")
+GOOGLE_CLIENT_ID=your-google-oauth-client-id.apps.googleusercontent.com
+GOOGLE_CLIENT_SECRET=replace-me
+# At least 32 random characters, for example: openssl rand -hex 32
+SESSION_SECRET=replace-with-a-long-random-string-of-32-or-more-chars
+
+# Website Traffic tab (optional): read-only Cloudflare token (Account Analytics Read, Zone Analytics Read)
+CF_ANALYTICS_TOKEN=replace-me
+
+# Stripe deposits (optional)
+STRIPE_SECRET_KEY=replace-me
+STRIPE_WEBHOOK_SECRET=replace-me
+
+# Inbox sync hook (optional, leave unset to keep the hook off)
+INBOX_HOOK_SECRET=replace-me

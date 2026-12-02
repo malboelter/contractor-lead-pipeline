@@ -1,0 +1,16 @@
+node_modules
+.wrangler
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+*.tok
+.env
+.env.*
+!.env.example
+wrangler.jsonc
+*.sql.local
+/leads-*.json
+/builders.json
+/nextdoor-leads.json
+/craigslist-leads.json
+/gmail-review.json

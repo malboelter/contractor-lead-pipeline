@@ -1,0 +1,18 @@
+{
+  "leads": [
+    {
+      "url": "https://sampletown.craigslist.org/hnp/lbs/d/sampletown-painter-needed/7788123456.html",
+      "posted_at": "2026-11-08T18:52:00-06:00",
+      "city": "Sampletown",
+      "excerpt": "Need a painter for two rooms. Fixture only.",
+      "category": "interior",
+      "match_reason": "Asked for a painter"
+    },
+    {
+      "url": "https://www.craigslist.org/view/d/chicago-lvp-floor/6677001122",
+      "posted_at": "2026-11-09",
+      "excerpt": "Looking for luxury vinyl plank in a hallway. Fixture only.",
+      "category": "flooring"
+    }
+  ]
+}

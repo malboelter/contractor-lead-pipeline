@@ -1,0 +1,40 @@
+{
+  "messages": [
+    {
+      "message_id": "abc123def4567890",
+      "thread_id": "abc123def4567890",
+      "thread_url": "https://mail.google.com/mail/u/0/#all/abc123def4567890",
+      "email": "fixture.client@example.com",
+      "direction": "in",
+      "occurred_at": "2026-11-08T15:00:00Z",
+      "subject": "Paint the living room",
+      "summary": "Fixture client asked about interior painting. No message was sent by this import.",
+      "purpose": "service_inquiry"
+    },
+    {
+      "message_id": "fff123def4567890",
+      "thread_id": "fff123def4567890",
+      "thread_url": "https://mail.google.com/mail/u/0/#all/fff123def4567890",
+      "email": "fixture.client@example.com",
+      "direction": "out",
+      "occurred_at": "2026-11-08T16:10:00Z",
+      "subject": "Wallpaper invoice",
+      "summary": "Wallpaper invoice for the hallway. Fixture only. This import does not send mail.",
+      "purpose": "invoice"
+    }
+  ],
+  "suggestions": [
+    {
+      "email": "fixture.realtor@example.com",
+      "display_name": "Fixture Realtor",
+      "role": "partner",
+      "partner_type": "realtor",
+      "evidence": "Wrote that a listing needs paint before photos. Fixture only.",
+      "message_id": "bbb123def4567890",
+      "thread_id": "bbb123def4567890",
+      "thread_url": "https://mail.google.com/mail/u/0/#all/bbb123def4567890",
+      "occurred_at": "2026-11-07T18:30:00Z",
+      "purpose": "partner_relationship"
+    }
+  ]
+}

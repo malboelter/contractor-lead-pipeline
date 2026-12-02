@@ -1,0 +1,24 @@
+{
+  "leads": [
+    {
+      "url": "https://nextdoor.com/p/fixturepost01?utm_source=share",
+      "author_name": "Fixture Neighbor",
+      "neighborhood": "Example Hills",
+      "city": "Springfield",
+      "posted_at": "2026-11-08T15:04:00Z",
+      "excerpt": "Looking for a painter for a living room and hallway. Fixture only.",
+      "category": "interior",
+      "match_reason": "Asked for a painter"
+    },
+    {
+      "url": "https://www.nextdoor.com/p/fixturepost02/",
+      "author_name": "Sample Resident",
+      "neighborhood": "Test Creek",
+      "city": "Springfield",
+      "posted_at": "2026-11-07",
+      "excerpt": "Anyone recommend wallpaper removal in a small bath? Fixture only.",
+      "category": "wallpaper",
+      "match_reason": "Wallpaper removal request"
+    }
+  ]
+}

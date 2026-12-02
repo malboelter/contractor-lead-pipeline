@@ -1,0 +1,17 @@
+{
+  "builders": [
+    {
+      "company": "Fixture Custom Homes",
+      "website": "https://www.fixturecustomhomes.example",
+      "office_city": "Elmwood",
+      "areas": "North side",
+      "contact_name": "Pat Example",
+      "contact_title": "Owner",
+      "email": "pat@fixturecustomhomes.example",
+      "phone": "(555) 010-0199",
+      "builder_type": "custom/luxury",
+      "tier": "A",
+      "source_url": "https://fixturecustomhomes.example/about"
+    }
+  ]
+}

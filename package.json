@@ -1,0 +1,28 @@
+{
+  "name": "contractor-lead-pipeline",
+  "version": "1.0.0",
+  "license": "MIT",
+  "description": "Lead pipeline, estimates, invoices and client follow-up for a painting or home services contractor (Cloudflare Workers + D1 + Workers AI)",
+  "type": "module",
+  "scripts": {
+    "deploy": "npx -y wrangler@3.114.17 deploy",
+    "db:schema:remote": "npx -y wrangler@3.114.17 d1 execute lead-pipeline-db --remote --file=./schema/schema.sql",
+    "db:seed:remote": "npx -y wrangler@3.114.17 d1 execute lead-pipeline-db --remote --file=./schema/seed.sql",
+    "db:migrate:invoices": "npx -y wrangler@3.114.17 d1 execute lead-pipeline-db --remote --file=./schema/migrations/010_invoices.sql",
+    "check": "for f in src/*.js public/*.js; do node --check \"$f\" || exit 1; done",
+    "test": "node --test tests/*.test.mjs",
+    "db:migrate:remote": "for f in schema/migrations/*.sql; do npx -y wrangler@3.114.17 d1 execute lead-pipeline-db --remote --file=\"$f\" || exit 1; done",
+    "db:schema:local": "npx -y wrangler@3.114.17 d1 execute lead-pipeline-db --local --file=./schema/schema.sql",
+    "db:migrate:local": "for f in schema/migrations/*.sql; do npx -y wrangler@3.114.17 d1 execute lead-pipeline-db --local --file=\"$f\" || exit 1; done",
+    "db:seed:local": "npx -y wrangler@3.114.17 d1 execute lead-pipeline-db --local --file=./schema/seed.sql",
+    "dev": "npx -y wrangler@3.114.17 dev"
+  },
+  "dependencies": {
+    "pdf-lib": "1.17.1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/malboelter/contractor-lead-pipeline.git"
+  },
+  "author": "malboelter"
+}
